@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+<article>
+  <p class="eyebrow">{{ topic }}</p>
+  <h1>{{ title }}</h1>
+  <p class="meta">Published <time datetime="{{ page.date | day }}">{{ page.date | longDate }}</time>. Work done in {{ work }}.</p>
+  <div class="prose">{{ content | safe }}</div>
+</article>
+<aside>
+  <h2>More from the devlog</h2>
+  <ul>{% for p in collections.posts %}{% if p.url != page.url %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endif %}{% endfor %}</ul>
+</aside>

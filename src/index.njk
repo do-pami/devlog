@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+<div class="intro">
+  <div>
+    <h1>Building focus games for ADHD brains</h1>
+    <p class="lead">Notes from the workshop of <a href="{{ site.app }}">Dopamind</a>: the bugs, the choices behind the games, and what changed in each version.</p>
+  </div>
+  <img src="/assets/img/dopa-explain-400.webp" width="200" alt="Dopa, the Dopamind mascot, explaining something">
+</div>
+<ul class="posts">{% for p in collections.posts %}
+  <li><p class="eyebrow">{{ p.data.topic }}</p><h2><a href="{{ p.url }}">{{ p.data.title }}</a></h2><p>{{ p.data.description }}</p></li>{% endfor %}
+</ul>

@@ -1,0 +1,8 @@
+{
+  "name": "Dopamind devlog",
+  "url": "https://do-pami.github.io/devlog",
+  "description": "How we build Dopamind, an app of short focus games for adults with ADHD: bugs, design choices and release notes.",
+  "app": "https://dopamindadhd.com/",
+  "appStore": "https://apps.apple.com/app/id6831958684",
+  "repo": "https://github.com/do-pami/devlog"
+}

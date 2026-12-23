@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set fullTitle = title if work else ((title + " | " + site.name) if title else (site.name + ": building focus games for ADHD")) %}
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{{ 'article' if work else 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/img/icon-80.webp" type="image/webp">
+<link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+{% if work %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | json | safe }},"description":{{ description | json | safe }},"datePublished":"{{ page.date | day }}","url":"{{ site.url }}{{ page.url }}","author":{"@type":"Organization","name":"Dopami","url":"https://www.do-pami.com/"},"publisher":{"@type":"Organization","name":"Dopami","url":"https://www.do-pami.com/"}}</script>{% endif %}
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/icon-80.webp" width="40" height="40" alt=""> Dopamind devlog</a>
+  <nav aria-label="Main"><a href="/releases/">Releases</a> <a href="{{ site.app }}">The app</a></nav>
+</div></header>
+<main class="wrap">
+{{ content | safe }}
+</main>
+<footer><div class="wrap">
+  <p>Written by the <a href="https://www.do-pami.com/">Dopami</a> team, who make <a href="{{ site.app }}">Dopamind</a>, short focus games for adults with ADHD. On <a href="{{ site.appStore }}">iPhone</a>, coming soon to Android.</p>
+  <p>Dopamind is a training app. It does not treat ADHD and does not replace care.</p>
+  <p><a href="/feed.xml">Feed</a> · <a href="{{ site.repo }}">Source of this site</a> · <a href="{{ site.repo }}/issues">Report a mistake</a></p>
+</div></footer>
+</body>
+</html>
