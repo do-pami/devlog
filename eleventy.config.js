@@ -3,6 +3,7 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 export default function (config) {
   config.addPlugin(HtmlBasePlugin);
   config.addPassthroughCopy("src/assets");
+  config.addPassthroughCopy({ public: "/" });
   config.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date || (a.data.order ?? 0) - (b.data.order ?? 0)));
   config.addFilter("day", (d) => new Date(d).toISOString().slice(0, 10));
